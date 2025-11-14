@@ -1,0 +1,9 @@
+Crie uma função chamada atualizarConfig(chave, valor) que:
+
+Carregue as configurações já salvas
+
+Atualize apenas a chave específica
+
+Salve novamente
+
+Retorne o novo objeto completo
