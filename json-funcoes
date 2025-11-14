@@ -1,0 +1,62 @@
+Conversão com JSON.stringify() e JSON.parse()
+
+const usuario = {
+  nome: "Tiago",
+  idade: 25,
+  preferencias: ["basquete", "games"]
+};
+
+// Converte objeto -> JSON
+const json = JSON.stringify(usuario);
+console.log("JSON:", json);
+
+// Converte JSON -> objeto
+const objetoDeNovo = JSON.parse(json);
+console.log("Objeto:", objetoDeNovo);
+
+
+
+Estrutura de Dados Estilo API
+
+const apiResponse = {
+  status: 200,
+  data: {
+    produtos: [
+      { id: 1, nome: "Chocolate Branco", estoque: 24 },
+      { id: 2, nome: "Bala de Morango", estoque: 50 }
+    ]
+  }
+};
+
+// Acessando como se fosse uma API real
+console.log(apiResponse.data.produtos[0].nome);
+
+
+PoC: Salvar e Carregar Configurações
+
+
+// Salvar configurações no LocalStorage
+function salvarConfig(config) {
+  localStorage.setItem("configuracoes", JSON.stringify(config));
+  console.log("Configurações salvas.");
+}
+
+// Carregar configurações
+function carregarConfig() {
+  const data = localStorage.getItem("configuracoes");
+  return data ? JSON.parse(data) : null;
+}
+
+// Exemplo de uso
+const configUsuario = {
+  tema: "dark",
+  idioma: "pt-BR",
+  notificacoes: true
+};
+
+salvarConfig(configUsuario);
+
+const config = carregarConfig();
+console.log("Carregado:", config);
+
+
